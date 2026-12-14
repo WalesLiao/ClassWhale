@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';"
+    />
+    <title>ClassWhale</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <div class="widget">
+      <header class="bar">
+        <span class="dot"></span>
+        <span id="who" class="who">连接中…</span>
+        <span class="spacer"></span>
+        <button id="btnClear" class="mini" title="清空对话（只清界面，留档不动）">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none"
+               stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6" />
+          </svg>
+        </button>
+        <button id="btnSettings" class="mini" title="设置">⚙</button>
+        <button id="btnClose" class="mini" title="收起">×</button>
+      </header>
+
+      <div id="log" class="log">
+        <div class="empty">
+          <b>ClassWhale 在这儿</b>
+          问点什么，或者把文档拖进来
+        </div>
+      </div>
+
+      <div id="think" class="think" hidden><i></i><i></i><i></i></div>
+
+      <!-- 拖拽提示层 -->
+      <div id="dropHint" class="drop-hint" hidden>
+        <div class="drop-inner">松手，让我读这个文件</div>
+      </div>
+<!-- 输入区：微信式切换，默认语音 -->
+      <footer class="input-bar">
+        <!--
+          左侧切换按钮。
+
+          图标用内联 SVG（Lucide，ISC 许可），不用 emoji ——
+          emoji 在不同系统/字体下渲染差异大，课堂设备上经常显示成方块。
+
+          两个 SVG 都常驻 DOM，靠 CSS 类切换显示，
+          不用 hidden 属性（SVG 上它不一定生效）。
+        -->
+        <button id="btnMode" class="mode-btn" title="切换到键盘输入" data-mode="voice">
+          <svg class="ico-mic is-hidden" viewBox="0 0 24 24" width="17" height="17"
+               fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19v3" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <rect x="9" y="2" width="6" height="13" rx="3" />
+          </svg>
+          <svg class="ico-keyboard" viewBox="0 0 24 24" width="17" height="17"
+               fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="2" />
+            <path d="M6 9h1M10 9h1M14 9h1M18 9h1M6 13h1M18 13h1M9 13h6" />
+            <path d="M8 16h8" />
+          </svg>
+        </button>
+
+        <!-- 语音模式：按住说话 -->
+        <button id="btnVoice" class="voice-btn" title="按住说话，松开识别">按住 说话</button>
+
+        <!-- 键盘模式 -->
+        <textarea
+          id="input"
+          class="text-input"
+          rows="1"
+          placeholder="问点什么…（可拖入文档）"
+          spellcheck="false"
+          hidden
+        ></textarea>
+
+        <button id="btnSend" class="send" title="发送">↑</button>
+      </footer>
+    </div>
+
+    <script src="panel.js"></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+# 依赖
+node_modules/
+tools/node_modules/
+.pnpm-store/
+
+# 构建产物（Release 里发 zip，不进仓库）
+dist/
+_shots/
+
+# 打包用的第三方二进制（体积大，单独下载）
+vendor/
+
+# 本地配置与密钥
+.env
+.env.local
+*.local
+config.json
+
+# 日志与历史
+logs/
+*.log
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 语音模型（216MB，单独下载）
+*.onnx
+!assets/**/*.onnx
+models/
+
+# 原型预览页（开发用）
+_shots/

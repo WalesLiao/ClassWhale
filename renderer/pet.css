@@ -1,0 +1,114 @@
+/* 桌宠窗口：整页透明，只留视频和气泡 */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+  cursor: pointer;
+}
+
+.anim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/*
+ * 尾巴形态：窗口被主进程压到 140×64。
+ *
+ * 素材是 640×360 的全身动画，尾巴在画面底部，
+ * 所以这里让视频内容靠下对齐，
+ * 让尾鳍落在窗口里。
+ */
+body[data-mode="tail"] .anim {
+  object-position: center bottom;
+  object-fit: cover;
+}
+
+/* ---------- 气泡 ---------- */
+
+/*
+ * 气泡贴在角色**左侧**。
+ *
+ * 布局：窗口 = [气泡区 172px][角色区]
+ *   角色占窗口右侧，气泡占左侧留白。
+ *   这样气泡既不会挡住脸，也不会被 overflow:hidden 裁掉。
+ */
+.bubble {
+  position: absolute;
+  left: 0;
+  /* 给气泡的最大宽度等于留白减去间距，保证不压到角色 */
+  width: 156px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 7px 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid #cfe6f5;
+  color: #12324a;
+  font: 12px/1.5 "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  box-shadow: 0 4px 14px rgba(18, 60, 99, 0.18);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  animation: bubbleIn 0.16s ease;
+}
+
+.bubble[hidden] {
+  display: none;
+}
+
+/* 小三角指向右侧的角色 */
+.bubble::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  transform: translateY(-50%) rotate(45deg);
+  background: rgba(255, 255, 255, 0.97);
+  border-right: 1px solid #cfe6f5;
+  border-bottom: 1px solid #cfe6f5;
+}
+
+@keyframes bubbleIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+/* ---------- 思考态 ---------- */
+
+body[data-mood="think"] .anim {
+  animation: thinkBob 1.4s ease-in-out infinite;
+}
+
+@keyframes thinkBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}

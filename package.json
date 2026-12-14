@@ -1,0 +1,20 @@
+{
+  "name": "ClassWhale",
+  "productName": "ClassWhale",
+  "version": "1.0.0",
+  "private": false,
+  "description": "ClassWhale - 课堂 AI 助手，支持语音对话与文档阅读",
+  "main": "electron/bootstrap.js",
+  "author": "WalesLiao",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "pack": "node tools/pack.js",
+    "pack:model": "node tools/pack.js --with-model",
+    "fetch-model": "node tools/fetch-asr-model.js"
+  },
+  "devDependencies": {
+    "electron": "45.5.0"
+  }
+}

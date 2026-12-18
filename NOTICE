@@ -1,0 +1,107 @@
+ClassWhale - Third-Party Notices
+================================
+
+This file documents the third-party components used by ClassWhale.
+All copyrights remain with their respective owners.
+
+--------------------------------------------------------------------------------
+1. dsh-pet
+--------------------------------------------------------------------------------
+Source:  https://github.com/PC2005-cloud/dsh-pet
+License: MIT License
+Usage:   Character animation assets (assets/webm/*.webm)
+         Desktop window design reference
+
+The MIT License text is available at:
+https://github.com/PC2005-cloud/dsh-pet/blob/main/LICENSE
+
+--------------------------------------------------------------------------------
+2. dsh-workbuddy-bridge
+--------------------------------------------------------------------------------
+Source:  https://github.com/dsh-plugin-lab/dsh-workbuddy-bridge
+License: MIT License
+Usage:   WorkBuddy API protocol reference (no source code included)
+
+--------------------------------------------------------------------------------
+3. sherpa-onnx
+--------------------------------------------------------------------------------
+Source:  https://github.com/k2-fsa/sherpa-onnx
+License: Apache License 2.0
+Usage:   Local speech recognition runtime (sherpa-onnx-win-x64/*.dll, *.node)
+
+Not bundled in source repository; downloaded at build time by
+tools/fetch-sherpa.js. Bundled in binary releases.
+
+Full license: https://www.apache.org/licenses/LICENSE-2.0
+
+The Apache License 2.0 grants a patent license to downstream users.
+
+--------------------------------------------------------------------------------
+4. Paraformer speech model
+--------------------------------------------------------------------------------
+Source:  https://www.modelscope.cn/models/damo/speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch
+License: Apache License 2.0
+Usage:   Chinese speech recognition model (model.int8.onnx)
+
+Distributed as-is (quantized, no fine-tuning) in binary releases only.
+Not included in the source repository.
+
+Full license: https://www.apache.org/licenses/LICENSE-2.0
+
+--------------------------------------------------------------------------------
+5. Lucide Icons
+--------------------------------------------------------------------------------
+Source:  https://lucide.dev
+License: ISC License
+Usage:   UI icons (microphone, keyboard, trash)
+
+ISC License text:
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
+
+--------------------------------------------------------------------------------
+6. Electron
+--------------------------------------------------------------------------------
+Source:  https://www.electronjs.org
+License: MIT License
+Usage:   Application runtime
+
+Electron incorporates Chromium (BSD-style license) and Node.js (MIT license).
+License texts are included in binary releases as LICENSES.chromium.html.
+
+--------------------------------------------------------------------------------
+7. FFmpeg (optional test tool, NOT distributed)
+--------------------------------------------------------------------------------
+Source:  https://ffmpeg.org
+License: LGPL-2.1-or-later (official default build; GPL builds also available)
+Usage:   Optional microphone recording in tools/test-asr.js only
+
+FFmpeg is NOT included in this repository and NOT bundled in binary releases.
+tools/test-asr.js looks for ffmpeg in the system PATH at runtime; if absent,
+it prompts the user to install it.
+
+Because FFmpeg is not distributed with ClassWhale, its LGPL obligations do
+not apply to ClassWhale or its users.
+
+--------------------------------------------------------------------------------
+Summary: Can ClassWhale be redistributed under a closed-source license?
+--------------------------------------------------------------------------------
+Yes. All dependencies use permissive licenses (MIT / ISC / Apache 2.0).
+None require derivative works to be released under the same license
+(no GPL / AGPL / SSPL).
+
+Obligations when redistributing:
+  1. Include this NOTICE file and the LICENSE file.
+  2. Include LICENSES.chromium.html in binary releases (already done).
+  3. If modifying sherpa-onnx or Paraformer, mark the modifications.
+
+The ClassWhale original code is licensed under MIT.
